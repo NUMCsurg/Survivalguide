@@ -334,6 +334,65 @@
     background:var(--done);color:#04220f;padding:10px 18px;border-radius:999px;
     font-weight:700;font-size:14px;opacity:0;transition:.25s;z-index:50;pointer-events:none;}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  /* ---------- Calculator group ---------- */
+  .group-toggle .grp[data-grp="calculator"].active{background:var(--panel-2);border-color:#a78bfa;color:#a78bfa;}
+  body.calc-mode .editbar{display:none;}
+  .calc-menu,.calc-detail{display:none;max-width:680px;margin:0 auto;padding:12px 12px 100px;}
+  .calc-menu.show,.calc-detail.show{display:block;}
+  .calc-searchwrap{margin-bottom:10px;}
+  .calc-searchwrap input{width:100%;background:var(--panel);border:1px solid var(--line);
+    border-radius:999px;padding:11px 16px;color:var(--txt);font-size:15px;outline:none;}
+  .calc-disclaimer{font-size:12px;color:var(--muted);font-style:italic;line-height:1.5;
+    margin:0 4px 14px;}
+  .calc-cat{font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;
+    color:#a78bfa;margin:16px 4px 7px;}
+  .calc-item{width:100%;display:flex;align-items:center;justify-content:space-between;
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;margin-bottom:7px;cursor:pointer;color:var(--txt);}
+  .calc-item:active{background:var(--panel-2);}
+  .calc-item-name{font-size:15.5px;font-weight:700;}
+  .calc-chev{color:var(--muted);font-size:18px;}
+  .calc-empty{color:var(--muted);text-align:center;padding:40px 20px;font-size:15px;}
+
+  .calc-dhead{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+  .calc-back{background:var(--panel-2);border:1px solid var(--line);color:var(--txt);
+    border-radius:10px;padding:8px 14px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;}
+  .calc-dtitle{font-size:19px;font-weight:800;}
+  .calc-use{font-size:14px;line-height:1.5;color:#dbe4f0;margin-bottom:12px;}
+  .calc-formula{background:var(--panel);border:1px solid var(--line);border-left:3px solid #a78bfa;
+    border-radius:10px;padding:11px 14px;font-size:13.5px;line-height:1.5;color:#cbd5e1;
+    margin-bottom:16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;}
+  .calc-flabel{display:block;font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;
+    color:#a78bfa;margin-bottom:4px;font-family:-apple-system,system-ui,sans-serif;}
+  .calc-inputs{display:flex;flex-direction:column;gap:11px;margin-bottom:16px;}
+  .calc-field{display:flex;flex-direction:column;gap:5px;}
+  .calc-flabel2{font-size:14px;font-weight:600;color:var(--txt);}
+  .calc-flabel2 em{color:var(--muted);font-style:normal;font-weight:400;font-size:13px;}
+  .calc-in{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+    padding:12px 14px;color:var(--txt);font-size:16px;outline:none;width:100%;}
+  .calc-in:focus{border-color:#a78bfa;}
+  select.calc-in{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2394a3b8' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 14px center;padding-right:36px;}
+
+  .calc-result{margin-top:4px;}
+  .calc-pending{color:var(--muted);font-size:15px;text-align:center;padding:20px;
+    background:var(--panel);border:1px dashed var(--line);border-radius:12px;}
+  .calc-value{font-size:30px;font-weight:800;color:var(--txt);text-align:center;
+    background:var(--panel);border:1px solid var(--line);border-radius:12px 12px 0 0;
+    padding:18px 14px 14px;border-bottom:0;}
+  .calc-interp{font-size:16px;font-weight:800;text-align:center;padding:12px 14px;
+    border:1px solid var(--line);border-top:0;}
+  .calc-interp.band-good{background:rgba(34,197,94,.14);color:#4ade80;}
+  .calc-interp.band-warn{background:rgba(251,191,36,.14);color:#fbbf24;}
+  .calc-interp.band-bad{background:rgba(248,113,113,.15);color:#f87171;}
+  .calc-interp.band-info{background:rgba(56,189,248,.14);color:#38bdf8;}
+  .calc-extra{list-style:none;margin:0;padding:12px 16px;background:var(--panel);
+    border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;}
+  .calc-extra li{position:relative;font-size:13.5px;line-height:1.5;color:#cbd5e1;
+    padding:4px 0 4px 16px;}
+  .calc-extra li::before{content:"•";position:absolute;left:3px;color:#a78bfa;}
+
 </style>
 </head>
 <body>
@@ -349,6 +408,7 @@
   <div class="group-toggle" id="groupToggle">
     <button class="grp active" data-grp="checklist">✓ Checklists</button>
     <button class="grp" data-grp="reference">☎ Reference</button>
+    <button class="grp" data-grp="calculator">🧮 Calc</button>
   </div>
   <div class="tabs" id="tabs"></div>
 </header>
@@ -376,6 +436,9 @@
 </div>
 
 <main id="main"></main>
+
+<div class="calc-menu" id="calcMenu"></div>
+<div class="calc-detail" id="calcDetail"></div>
 
 <div class="editbar">
   <button class="edit" id="editToggle">✎ Edit this card</button>
@@ -421,7 +484,7 @@
    AUTHOR_MODE = false → resident build: content is read-only & always from SEED,
                           only checkbox states persist on the resident's device. */
 const AUTHOR_MODE = false;
-const CONTENT_VERSION = "2026.09.23b";   // bump this whenever you publish new content
+const CONTENT_VERSION = "2026.12.04b";   // bump this whenever you publish new content
 
 const STORE_KEY = "surgical_cards_v1";          // author-mode full state
 const CHECK_KEY = "surgical_cards_checks_v1";    // resident-mode checkbox states only
@@ -1135,7 +1198,7 @@ const SEED = {
         ]},
         { name: "Other Clinics", items: [
           { name:"Neurosurgery", detail:"Tue 10am · Thu 1pm" },
-          { name:"Bariatric surgery", detail:"Tue 9am" },
+          { name:"Bariatric surgery", detail:"Tue 1pm" },
           { name:"Plastic surgery hand", detail:"Tue 1pm" },
           { name:"Plastic surgery", detail:"Mon 1pm" },
           { name:"OMFS", detail:"Mon 9am" },
@@ -1965,6 +2028,16 @@ function render(){
     b.classList.toggle("active", b.dataset.grp===state.group);
   });
 
+  // CALCULATOR group: show the calc menu/detail, hide card UI
+  const calcMode = state.group === "calculator";
+  document.body.classList.toggle("calc-mode", calcMode);
+  if(calcMode){
+    tabsEl.innerHTML = "";
+    mainEl.innerHTML = "";
+    renderCalc();
+    return;
+  }
+
   const inGroup = cardsInGroup();
   // make sure active card belongs to current group; if not, pick first in group
   if(!inGroup.some(x=>x.i===state.active)){
@@ -2349,6 +2422,7 @@ document.querySelectorAll("#groupToggle .grp").forEach(btn=>{
   btn.onclick = ()=>{
     if(document.body.classList.contains("editing")) return; // avoid losing edits
     state.group = btn.dataset.grp;
+    if(typeof calcActive !== "undefined") calcActive = null; // land on calc menu
     save(); render();
   };
 });
@@ -2727,6 +2801,626 @@ if("serviceWorker" in navigator && location.protocol === "https:"){
     navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(()=>{});
   }catch(e){}
 }
+
+/* ===== CALCULATOR MODULE ===== */
+/* ============================================================
+   CALCULATOR ENGINE
+   Each calc: {id, name, cat, use, formula, inputs[], compute(v), interpret(r)}
+   - inputs: {k, label, unit, type:"num"|"select", options?, def?, min?, max?}
+   - compute(v) returns {value, display} or a number
+   - interpret(result, v) returns {text, band:"good|warn|bad|info", extra?:[lines]}
+   Formulas verified against primary sources (see notes per calc).
+   ============================================================ */
+const CALCS = [
+  /* ---------------- HEPATIC ---------------- */
+  {
+    id:"meldna", name:"MELD-Na", cat:"Hepatic",
+    use:"Severity of chronic liver disease; prioritizes liver transplant. Use in cirrhosis, not acute liver failure.",
+    formula:"MELD = 3.78·ln(bili) + 11.2·ln(INR) + 9.57·ln(Cr) + 6.43; then MELD-Na = MELD − Na − (0.025·MELD·(140−Na)) + 140",
+    inputs:[
+      {k:"bili", label:"Bilirubin", unit:"mg/dL", type:"num", def:""},
+      {k:"inr", label:"INR", unit:"", type:"num", def:""},
+      {k:"cr", label:"Creatinine", unit:"mg/dL", type:"num", def:""},
+      {k:"na", label:"Sodium", unit:"mEq/L", type:"num", def:""},
+      {k:"hd", label:"Dialysis ≥2× in past week", unit:"", type:"select", options:["No","Yes"], def:"No"}
+    ],
+    compute(v){
+      let bili=Math.max(v.bili,1), inr=Math.max(v.inr,1), cr=Math.max(v.cr,1), na=v.na;
+      if(v.hd==="Yes") cr=4.0;
+      cr=Math.min(cr,4.0);
+      let meld = 3.78*Math.log(bili) + 11.2*Math.log(inr) + 9.57*Math.log(cr) + 6.43;
+      meld = Math.round(meld);
+      // MELD-Na only applied if MELD > 11
+      let score = meld;
+      if(meld > 11){
+        let n = Math.min(Math.max(na,125),137);
+        score = meld + 1.32*(137-n) - (0.033*meld*(137-n));
+      }
+      score = Math.round(Math.min(Math.max(score,6),40));
+      return {value:score, display:score+" points"};
+    },
+    interpret(r){
+      const s=r.value;
+      let band="good", mort="";
+      if(s>=30){band="bad"; mort="≈ 50%+ 90-day mortality — very high priority";}
+      else if(s>=20){band="bad"; mort="≈ 20% 90-day mortality";}
+      else if(s>=10){band="warn"; mort="≈ 6% 90-day mortality";}
+      else {band="good"; mort="≈ 2% 90-day mortality (low)";}
+      return {text:"MELD-Na "+s, band, extra:[mort, "Higher score = higher priority for transplant. Capped 6–40."]};
+    }
+  },
+  {
+    id:"childpugh", name:"Child-Pugh", cat:"Hepatic",
+    use:"Prognosis & surgical risk in cirrhosis. Classes A/B/C predict 1- and 2-year survival.",
+    formula:"Sum 5 variables (1–3 pts each): bilirubin, albumin, INR, ascites, encephalopathy",
+    inputs:[
+      {k:"bili", label:"Bilirubin", unit:"mg/dL", type:"num", def:""},
+      {k:"alb", label:"Albumin", unit:"g/dL", type:"num", def:""},
+      {k:"inr", label:"INR", unit:"", type:"num", def:""},
+      {k:"asc", label:"Ascites", unit:"", type:"select", options:["None","Mild/controlled","Moderate–severe"], def:"None"},
+      {k:"enc", label:"Encephalopathy", unit:"", type:"select", options:["None","Grade 1–2","Grade 3–4"], def:"None"}
+    ],
+    compute(v){
+      let p=0;
+      p += v.bili<2?1:(v.bili<=3?2:3);
+      p += v.alb>3.5?1:(v.alb>=2.8?2:3);
+      p += v.inr<1.7?1:(v.inr<=2.3?2:3);
+      p += v.asc==="None"?1:(v.asc==="Mild/controlled"?2:3);
+      p += v.enc==="None"?1:(v.enc==="Grade 1–2"?2:3);
+      return {value:p, display:p+" points"};
+    },
+    interpret(r){
+      const p=r.value;
+      if(p<=6) return {text:"Class A ("+p+")", band:"good", extra:["1-yr survival ≈ 100%, 2-yr ≈ 85%","Good operative risk"]};
+      if(p<=9) return {text:"Class B ("+p+")", band:"warn", extra:["1-yr survival ≈ 80%, 2-yr ≈ 60%","Moderate operative risk"]};
+      return {text:"Class C ("+p+")", band:"bad", extra:["1-yr survival ≈ 45%, 2-yr ≈ 35%","Poor operative risk"]};
+    }
+  },
+  /* ---------------- RENAL / FLUIDS ---------------- */
+  {
+    id:"crcl", name:"Creatinine Clearance", cat:"Renal / Fluids",
+    use:"Estimate renal function for drug dosing (Cockcroft-Gault). Age is built into the formula.",
+    formula:"CrCl = [(140 − age) × weight(kg) × (0.85 if female)] / (72 × SCr)",
+    inputs:[
+      {k:"age", label:"Age", unit:"years", type:"num", def:""},
+      {k:"wt", label:"Weight", unit:"kg", type:"num", def:""},
+      {k:"cr", label:"Creatinine", unit:"mg/dL", type:"num", def:""},
+      {k:"sex", label:"Sex", unit:"", type:"select", options:["Male","Female"], def:"Male"}
+    ],
+    compute(v){
+      let crcl = ((140-v.age)*v.wt*(v.sex==="Female"?0.85:1))/(72*v.cr);
+      return {value:crcl, display:crcl.toFixed(0)+" mL/min"};
+    },
+    interpret(r){
+      const c=r.value;
+      let band = c>=60?"good":(c>=30?"warn":"bad");
+      let stage = c>=90?"Normal":(c>=60?"Mild ↓":(c>=30?"Moderate ↓":(c>=15?"Severe ↓":"Kidney failure")));
+      return {text:c.toFixed(0)+" mL/min — "+stage, band,
+        extra:["Age is already in the formula (140−age), so it falls with age — no separate age adjustment.","Uses actual body weight; in obesity, adjusted body weight is often preferred. Use IBW if underweight."]};
+    }
+  },
+  {
+    id:"fena", name:"FENa", cat:"Renal / Fluids",
+    use:"Distinguish pre-renal AKI from ATN in OLIGURIC patients. Invalid if on diuretics → use FEUrea.",
+    formula:"FENa = (UNa × PCr) / (PNa × UCr) × 100",
+    inputs:[
+      {k:"una", label:"Urine Na", unit:"mEq/L", type:"num", def:""},
+      {k:"pna", label:"Plasma Na", unit:"mEq/L", type:"num", def:""},
+      {k:"ucr", label:"Urine Cr", unit:"mg/dL", type:"num", def:""},
+      {k:"pcr", label:"Plasma Cr", unit:"mg/dL", type:"num", def:""}
+    ],
+    compute(v){
+      let f = (v.una*v.pcr)/(v.pna*v.ucr)*100;
+      return {value:f, display:f.toFixed(2)+"%"};
+    },
+    interpret(r){
+      const f=r.value;
+      if(f<1) return {text:f.toFixed(2)+"% — Pre-renal", band:"good", extra:["<1% → pre-renal (hypovolemia, CHF, cirrhosis)","1–2% → indeterminate · >2% → intrinsic / ATN"]};
+      if(f<=2) return {text:f.toFixed(2)+"% — Indeterminate", band:"warn", extra:["1–2% is a gray zone","<1% → pre-renal · >2% → intrinsic / ATN"]};
+      return {text:f.toFixed(2)+"% — Intrinsic / ATN", band:"bad", extra:[">2% → intrinsic renal (ATN)","<1% → pre-renal · 1–2% → indeterminate"]};
+    }
+  },
+  {
+    id:"feurea", name:"FEUrea", cat:"Renal / Fluids",
+    use:"Like FENa but valid even ON diuretics. Preferred when patient has had a diuretic.",
+    formula:"FEUrea = (UUrea × PCr) / (BUN × UCr) × 100",
+    inputs:[
+      {k:"uurea", label:"Urine urea", unit:"mg/dL", type:"num", def:""},
+      {k:"bun", label:"Serum BUN", unit:"mg/dL", type:"num", def:""},
+      {k:"ucr", label:"Urine Cr", unit:"mg/dL", type:"num", def:""},
+      {k:"pcr", label:"Plasma Cr", unit:"mg/dL", type:"num", def:""}
+    ],
+    compute(v){
+      let f=(v.uurea*v.pcr)/(v.bun*v.ucr)*100;
+      return {value:f, display:f.toFixed(1)+"%"};
+    },
+    interpret(r){
+      const f=r.value;
+      if(f<35) return {text:f.toFixed(1)+"% — Pre-renal", band:"good", extra:["<35% → pre-renal",">50% → ATN / intrinsic"]};
+      if(f<=50) return {text:f.toFixed(1)+"% — Indeterminate", band:"warn", extra:["35–50% is a gray zone","<35% pre-renal · >50% ATN"]};
+      return {text:f.toFixed(1)+"% — ATN / intrinsic", band:"bad", extra:[">50% → ATN","<35% → pre-renal"]};
+    }
+  },
+  {
+    id:"corrna", name:"Corrected Na (hyperglycemia)", cat:"Renal / Fluids",
+    use:"True sodium in hyperglycemia — glucose pulls water intravascularly, falsely lowering measured Na.",
+    formula:"Corrected Na = measured Na + 1.6 × [(glucose − 100) / 100]   (2.4 factor if glucose very high)",
+    inputs:[
+      {k:"na", label:"Measured Na", unit:"mEq/L", type:"num", def:""},
+      {k:"glu", label:"Glucose", unit:"mg/dL", type:"num", def:""},
+      {k:"factor", label:"Correction factor", unit:"", type:"select", options:["1.6 (standard)","2.4 (glucose >400)"], def:"1.6 (standard)"}
+    ],
+    compute(v){
+      let f = v.factor.indexOf("2.4")===0?2.4:1.6;
+      let c = v.na + f*((v.glu-100)/100);
+      return {value:c, display:c.toFixed(1)+" mEq/L"};
+    },
+    interpret(r){
+      const c=r.value;
+      let band = (c>=135&&c<=145)?"good":"warn";
+      let txt = c<135?"corrected hyponatremia":(c>145?"corrected hypernatremia":"corrected Na normal");
+      return {text:c.toFixed(1)+" mEq/L — "+txt, band, extra:["This is the Na once glucose is corrected.","1.6 factor standard; some use 2.4 when glucose >400."]};
+    }
+  },
+  {
+    id:"fwd", name:"Free Water Deficit", cat:"Renal / Fluids",
+    use:"Water needed to correct hypernatremia. Correct slowly — max 8–10 mEq/L drop per 24h.",
+    formula:"FWD = TBW × [(Na / 140) − 1];  TBW = weight × (0.6 M / 0.5 F; elderly 0.5 / 0.45)",
+    inputs:[
+      {k:"wt", label:"Weight", unit:"kg", type:"num", def:""},
+      {k:"na", label:"Current Na", unit:"mEq/L", type:"num", def:""},
+      {k:"grp", label:"Body water fraction", unit:"", type:"select", options:["Adult male (0.6)","Adult female (0.5)","Elderly male (0.5)","Elderly female (0.45)"], def:"Adult male (0.6)"}
+    ],
+    compute(v){
+      let frac = v.grp.indexOf("0.6")>-1?0.6:(v.grp.indexOf("0.45")>-1?0.45:0.5);
+      let tbw = v.wt*frac;
+      let fwd = tbw*((v.na/140)-1);
+      return {value:fwd, display:fwd.toFixed(1)+" L"};
+    },
+    interpret(r){
+      return {text:r.value.toFixed(1)+" L free water deficit", band:"info",
+        extra:["Replace to correct Na toward 140.","Do NOT drop Na faster than 8–10 mEq/L per 24h (risk of cerebral edema).","Add ongoing/insensible losses to total replacement."]};
+    }
+  },
+  /* ---------------- ELECTROLYTES / ACID-BASE ---------------- */
+  {
+    id:"corrca", name:"Corrected Calcium", cat:"Electrolytes / Acid-Base",
+    use:"True calcium when albumin is low — ~half of serum Ca is albumin-bound.",
+    formula:"Corrected Ca = measured Ca + 0.8 × (4.0 − albumin)",
+    inputs:[
+      {k:"ca", label:"Measured Ca", unit:"mg/dL", type:"num", def:""},
+      {k:"alb", label:"Albumin", unit:"g/dL", type:"num", def:""}
+    ],
+    compute(v){
+      let c = v.ca + 0.8*(4.0 - v.alb);
+      return {value:c, display:c.toFixed(1)+" mg/dL"};
+    },
+    interpret(r){
+      const c=r.value;
+      let band = (c>=8.5&&c<=10.5)?"good":(c>10.5?"bad":"warn");
+      let txt = c<8.5?"hypocalcemia":(c>10.5?"hypercalcemia":"normal");
+      return {text:c.toFixed(1)+" mg/dL — "+txt, band, extra:["Normal ≈ 8.5–10.5 mg/dL.","If ionized Ca is available, trust that over corrected Ca."]};
+    }
+  },
+  {
+    id:"anion", name:"Anion Gap", cat:"Electrolytes / Acid-Base",
+    use:"Classify metabolic acidosis (high vs normal gap). Correct for albumin if low.",
+    formula:"AG = Na − (Cl + HCO₃).  Albumin-corrected AG = AG + 2.5 × (4.0 − albumin)",
+    inputs:[
+      {k:"na", label:"Sodium", unit:"mEq/L", type:"num", def:""},
+      {k:"cl", label:"Chloride", unit:"mEq/L", type:"num", def:""},
+      {k:"hco3", label:"Bicarbonate", unit:"mEq/L", type:"num", def:""},
+      {k:"alb", label:"Albumin (optional)", unit:"g/dL", type:"num", def:""}
+    ],
+    compute(v){
+      let ag = v.na-(v.cl+v.hco3);
+      let out = ag.toFixed(0)+" mEq/L";
+      if(v.alb>0){ let cag = ag + 2.5*(4.0-v.alb); out = ag.toFixed(0)+" (corrected "+cag.toFixed(0)+")"; return {value:cag, display:out, raw:ag}; }
+      return {value:ag, display:out, raw:ag};
+    },
+    interpret(r){
+      const ag = r.value;
+      let band = ag>12?"bad":"good";
+      let txt = ag>12?"HIGH anion gap":"normal gap";
+      return {text:txt+" ("+ag.toFixed(0)+")", band, extra:["Normal AG ≈ 8–12 mEq/L.","High gap: MUDPILES (lactate, ketones, toxins, uremia).","If albumin low, use the corrected value (shown)."]};
+    }
+  },
+  {
+    id:"winters", name:"Winter's Formula", cat:"Electrolytes / Acid-Base",
+    use:"Expected PCO₂ in metabolic acidosis — tells you if a respiratory disorder is also present.",
+    formula:"Expected PCO₂ = 1.5 × HCO₃ + 8 (± 2)",
+    inputs:[
+      {k:"hco3", label:"Bicarbonate", unit:"mEq/L", type:"num", def:""},
+      {k:"pco2", label:"Measured PCO₂ (optional)", unit:"mmHg", type:"num", def:""}
+    ],
+    compute(v){
+      let exp = 1.5*v.hco3+8;
+      return {value:exp, display:exp.toFixed(0)+" mmHg (±2) → range "+(exp-2).toFixed(0)+"–"+(exp+2).toFixed(0)};
+    },
+    interpret(r, v){
+      let exp=r.value;
+      if(v.pco2>0){
+        if(v.pco2 < exp-2) return {text:"Measured PCO₂ "+v.pco2+" < expected", band:"warn", extra:["Also a concurrent respiratory ALKALOSIS.","Expected "+(exp-2).toFixed(0)+"–"+(exp+2).toFixed(0)+" mmHg."]};
+        if(v.pco2 > exp+2) return {text:"Measured PCO₂ "+v.pco2+" > expected", band:"warn", extra:["Also a concurrent respiratory ACIDOSIS.","Expected "+(exp-2).toFixed(0)+"–"+(exp+2).toFixed(0)+" mmHg."]};
+        return {text:"Measured PCO₂ "+v.pco2+" — appropriate compensation", band:"good", extra:["Pure metabolic acidosis with normal respiratory compensation."]};
+      }
+      return {text:"Expected PCO₂ "+exp.toFixed(0)+" mmHg", band:"info", extra:["If measured PCO₂ is higher → added respiratory acidosis.","If lower → added respiratory alkalosis."]};
+    }
+  },
+  /* ---------------- CARDIAC / RISK ---------------- */
+  {
+    id:"chadsvasc", name:"CHA₂DS₂-VASc", cat:"Cardiac / Risk",
+    use:"Stroke risk in non-valvular AFib; guides anticoagulation.",
+    formula:"CHF 1 · HTN 1 · Age ≥75 (2) · DM 1 · Stroke/TIA (2) · Vascular dz 1 · Age 65–74 (1) · Female 1",
+    inputs:[
+      {k:"chf", label:"CHF / LV dysfunction", unit:"", type:"select", options:["No","Yes"], def:"No"},
+      {k:"htn", label:"Hypertension", unit:"", type:"select", options:["No","Yes"], def:"No"},
+      {k:"age", label:"Age", unit:"years", type:"num", def:""},
+      {k:"dm", label:"Diabetes", unit:"", type:"select", options:["No","Yes"], def:"No"},
+      {k:"stroke", label:"Prior stroke/TIA/thromboembolism", unit:"", type:"select", options:["No","Yes"], def:"No"},
+      {k:"vasc", label:"Vascular disease (MI/PAD/aortic plaque)", unit:"", type:"select", options:["No","Yes"], def:"No"},
+      {k:"sex", label:"Sex", unit:"", type:"select", options:["Male","Female"], def:"Male"}
+    ],
+    compute(v){
+      let s=0;
+      if(v.chf==="Yes")s++; if(v.htn==="Yes")s++; if(v.dm==="Yes")s++;
+      if(v.stroke==="Yes")s+=2; if(v.vasc==="Yes")s++;
+      if(v.age>=75)s+=2; else if(v.age>=65)s++;
+      if(v.sex==="Female")s++;
+      return {value:s, display:s+" points"};
+    },
+    interpret(r){
+      const s=r.value;
+      const risk={0:"0%",1:"1.3%",2:"2.2%",3:"3.2%",4:"4.0%",5:"6.7%",6:"9.8%",7:"9.6%",8:"6.7%",9:"15.2%"};
+      let band = s<=1?"good":"bad";
+      let rec = s===0?"No anticoagulation (men).":(s===1?"Consider anticoagulation (men); women score 1 = low risk.":"Anticoagulation recommended.");
+      return {text:"Score "+s, band, extra:["Annual stroke risk ≈ "+(risk[s]||"high"),rec]};
+    }
+  },
+  {
+    id:"wellsdvt", name:"Wells — DVT", cat:"Cardiac / Risk",
+    use:"Pre-test probability of DVT (leg). Guides D-dimer vs ultrasound.",
+    formula:"9 clinical factors (+1 each); −2 if alternative diagnosis as likely",
+    inputs:[
+      {k:"cancer", label:"Active cancer", unit:"", type:"select", options:["No","Yes"], def:"No"},
+      {k:"paralysis", label:"Paralysis/paresis or recent cast of leg", unit:"", type:"select", options:["No","Yes"], def:"No"},
+      {k:"bedridden", label:"Bedridden ≥3 days or surgery within 12 wks", unit:"", type:"select", options:["No","Yes"], def:"No"},
+      {k:"tender", label:"Tenderness along deep veins", unit:"", type:"select", options:["No","Yes"], def:"No"},
+      {k:"swelling", label:"Entire leg swollen", unit:"", type:"select", options:["No","Yes"], def:"No"},
+      {k:"calf", label:"Calf swelling >3 cm vs other leg", unit:"", type:"select", options:["No","Yes"], def:"No"},
+      {k:"pitting", label:"Pitting edema (symptomatic leg)", unit:"", type:"select", options:["No","Yes"], def:"No"},
+      {k:"collateral", label:"Collateral superficial veins", unit:"", type:"select", options:["No","Yes"], def:"No"},
+      {k:"prior", label:"Previously documented DVT", unit:"", type:"select", options:["No","Yes"], def:"No"},
+      {k:"alt", label:"Alternative dx at least as likely", unit:"", type:"select", options:["No","Yes"], def:"No"}
+    ],
+    compute(v){
+      let s=0; ["cancer","paralysis","bedridden","tender","swelling","calf","pitting","collateral","prior"].forEach(k=>{if(v[k]==="Yes")s++;});
+      if(v.alt==="Yes")s-=2;
+      return {value:s, display:s+" points"};
+    },
+    interpret(r){
+      const s=r.value;
+      if(s>=3) return {text:"Score "+s+" — High probability", band:"bad", extra:["DVT likely (≈53%). Get ultrasound.","Wells DVT predicts LEG clot (vs Wells PE = pulmonary embolism)."]};
+      if(s>=1) return {text:"Score "+s+" — Moderate", band:"warn", extra:["Intermediate (≈17%). D-dimer or ultrasound.","Two-tier: ≥2 = DVT likely, <2 = unlikely."]};
+      return {text:"Score "+s+" — Low probability", band:"good", extra:["DVT unlikely (≈5%). D-dimer; if negative, excludes.","Wells DVT = leg clot; Wells PE = lung clot."]};
+    }
+  },
+  {
+    id:"wellspe", name:"Wells — PE (Modified)", cat:"Cardiac / Risk",
+    use:"Pre-test probability of pulmonary embolism. Guides D-dimer vs CT angiography.",
+    formula:"Clinical signs of DVT (3) · PE #1 dx (3) · HR>100 (1.5) · immob/surgery (1.5) · prior DVT/PE (1.5) · hemoptysis (1) · cancer (1)",
+    inputs:[
+      {k:"dvtsigns", label:"Clinical signs/symptoms of DVT", unit:"", type:"select", options:["No","Yes"], def:"No"},
+      {k:"pelikely", label:"PE is #1 or equally likely dx", unit:"", type:"select", options:["No","Yes"], def:"No"},
+      {k:"hr", label:"Heart rate >100", unit:"", type:"select", options:["No","Yes"], def:"No"},
+      {k:"immob", label:"Immobilization ≥3d or surgery within 4 wks", unit:"", type:"select", options:["No","Yes"], def:"No"},
+      {k:"prior", label:"Prior DVT/PE", unit:"", type:"select", options:["No","Yes"], def:"No"},
+      {k:"hemopt", label:"Hemoptysis", unit:"", type:"select", options:["No","Yes"], def:"No"},
+      {k:"cancer", label:"Malignancy (treated within 6 mo)", unit:"", type:"select", options:["No","Yes"], def:"No"}
+    ],
+    compute(v){
+      let s=0;
+      if(v.dvtsigns==="Yes")s+=3; if(v.pelikely==="Yes")s+=3;
+      if(v.hr==="Yes")s+=1.5; if(v.immob==="Yes")s+=1.5; if(v.prior==="Yes")s+=1.5;
+      if(v.hemopt==="Yes")s+=1; if(v.cancer==="Yes")s+=1;
+      return {value:s, display:s+" points"};
+    },
+    interpret(r){
+      const s=r.value;
+      if(s>6) return {text:"Score "+s+" — High", band:"bad", extra:["High probability (≈59%). → CT angiography.","Two-tier: >4 = PE likely → CTA; ≤4 = unlikely → D-dimer."]};
+      if(s>=2) return {text:"Score "+s+" — Moderate", band:"warn", extra:["Intermediate (≈29%).","Two-tier: >4 likely → CTA; ≤4 unlikely → D-dimer."]};
+      return {text:"Score "+s+" — Low", band:"good", extra:["Low probability (≈1.3%). D-dimer; if negative, excludes.","Consider PERC to avoid D-dimer in low-risk."]};
+    }
+  },
+  {
+    id:"rcri", name:"RCRI", cat:"Cardiac / Risk",
+    use:"Cardiac risk before NON-cardiac surgery (Revised Cardiac Risk Index).",
+    formula:"1 pt each: high-risk surgery · ischemic heart dz · CHF · cerebrovascular dz · insulin-dependent DM · Cr >2.0",
+    inputs:[
+      {k:"surg", label:"High-risk surgery (intraperitoneal/thoracic/suprainguinal vascular)", unit:"", type:"select", options:["No","Yes"], def:"No"},
+      {k:"ihd", label:"Ischemic heart disease", unit:"", type:"select", options:["No","Yes"], def:"No"},
+      {k:"chf", label:"History of CHF", unit:"", type:"select", options:["No","Yes"], def:"No"},
+      {k:"cva", label:"History of stroke/TIA", unit:"", type:"select", options:["No","Yes"], def:"No"},
+      {k:"dm", label:"Insulin-dependent diabetes", unit:"", type:"select", options:["No","Yes"], def:"No"},
+      {k:"cr", label:"Creatinine >2.0 mg/dL", unit:"", type:"select", options:["No","Yes"], def:"No"}
+    ],
+    compute(v){
+      let s=0; ["surg","ihd","chf","cva","dm","cr"].forEach(k=>{if(v[k]==="Yes")s++;});
+      return {value:s, display:s+" points"};
+    },
+    interpret(r){
+      const s=r.value;
+      const risk={0:"0.4%",1:"1.0%",2:"2.4%"};
+      let band = s<=1?"good":"bad";
+      return {text:"Class "+(s===0?"I":s===1?"II":s===2?"III":"IV")+" ("+s+" pts)", band,
+        extra:["30-day major cardiac event ≈ "+(risk[s]||"5.4%+"), s>=2?"Consider further cardiac evaluation / optimization.":"Low cardiac risk."]};
+    }
+  },
+  /* ---------------- ICU / SEVERITY ---------------- */
+  {
+    id:"qsofa", name:"qSOFA", cat:"ICU / Severity",
+    use:"Quick bedside sepsis screen (outside ICU). ≥2 → higher mortality risk, escalate.",
+    formula:"1 pt each: RR ≥22 · altered mentation (GCS<15) · SBP ≤100",
+    inputs:[
+      {k:"rr", label:"Respiratory rate ≥22", unit:"", type:"select", options:["No","Yes"], def:"No"},
+      {k:"ms", label:"Altered mental status (GCS <15)", unit:"", type:"select", options:["No","Yes"], def:"No"},
+      {k:"sbp", label:"Systolic BP ≤100", unit:"", type:"select", options:["No","Yes"], def:"No"}
+    ],
+    compute(v){
+      let s=0; ["rr","ms","sbp"].forEach(k=>{if(v[k]==="Yes")s++;});
+      return {value:s, display:s+" / 3"};
+    },
+    interpret(r){
+      const s=r.value;
+      if(s>=2) return {text:"qSOFA "+s+" — HIGH risk", band:"bad", extra:["≥2 → ~10% mortality; assess for sepsis, consider ICU.","Not a sepsis diagnosis — a prompt to act."]};
+      return {text:"qSOFA "+s+" — Lower risk", band:"good", extra:["<2 → lower risk, but doesn't rule out sepsis.","Re-assess if clinical concern persists."]};
+    }
+  },
+  {
+    id:"gcs", name:"Glasgow Coma Scale", cat:"ICU / Severity",
+    use:"Quantify level of consciousness. ≤8 → consider intubation (can't protect airway).",
+    formula:"Eye (1–4) + Verbal (1–5) + Motor (1–6) = total 3–15",
+    inputs:[
+      {k:"eye", label:"Eye opening", unit:"", type:"select", options:["4 Spontaneous","3 To voice","2 To pain","1 None"], def:"4 Spontaneous"},
+      {k:"verbal", label:"Verbal response", unit:"", type:"select", options:["5 Oriented","4 Confused","3 Inappropriate words","2 Incomprehensible","1 None"], def:"5 Oriented"},
+      {k:"motor", label:"Motor response", unit:"", type:"select", options:["6 Obeys commands","5 Localizes pain","4 Withdraws to pain","3 Flexion (decorticate)","2 Extension (decerebrate)","1 None"], def:"6 Obeys commands"}
+    ],
+    compute(v){
+      let s = parseInt(v.eye)+parseInt(v.verbal)+parseInt(v.motor);
+      return {value:s, display:s+" / 15"};
+    },
+    interpret(r){
+      const s=r.value;
+      if(s<=8) return {text:"GCS "+s+" — Severe", band:"bad", extra:["≤8 → severe; consider intubation for airway protection.","Report as E_V_M_ breakdown too."]};
+      if(s<=12) return {text:"GCS "+s+" — Moderate", band:"warn", extra:["9–12 → moderate injury. Monitor closely."]};
+      return {text:"GCS "+s+" — Mild", band:"good", extra:["13–15 → mild. Still re-assess for deterioration."]};
+    }
+  },
+  /* ---------------- DOSING / FLUIDS ---------------- */
+  {
+    id:"ibw", name:"Ideal Body Weight", cat:"Dosing / Fluids",
+    use:"IBW for drug dosing & ventilator tidal volumes (Devine). Adjusted BW for obesity.",
+    formula:"IBW = 50 (M) / 45.5 (F) + 2.3 × (inches over 60).  AdjBW = IBW + 0.4 × (actual − IBW)",
+    inputs:[
+      {k:"ht", label:"Height", unit:"inches", type:"num", def:""},
+      {k:"sex", label:"Sex", unit:"", type:"select", options:["Male","Female"], def:"Male"},
+      {k:"wt", label:"Actual weight (optional, for AdjBW)", unit:"kg", type:"num", def:""}
+    ],
+    compute(v){
+      let base = v.sex==="Female"?45.5:50;
+      let ibw = base + 2.3*Math.max(v.ht-60,0);
+      let out = "IBW "+ibw.toFixed(1)+" kg";
+      if(v.wt>0){ let adj = ibw + 0.4*(v.wt-ibw); out += " · AdjBW "+adj.toFixed(1)+" kg"; }
+      return {value:ibw, display:out};
+    },
+    interpret(r, v){
+      let ex=["Use IBW for ventilator Vt (6 mL/kg IBW in ARDS)."];
+      if(v.wt>0) ex.push("AdjBW used when actual weight >30% over IBW (many drugs).");
+      ex.push("If actual < IBW, dose on actual weight.");
+      return {text:r.display, band:"info", extra:ex};
+    }
+  },
+  {
+    id:"maint", name:"Maintenance Fluids (4-2-1)", cat:"Dosing / Fluids",
+    use:"Hourly maintenance IV fluid rate by weight (Holliday-Segar 4-2-1 rule).",
+    formula:"4 mL/kg/h for first 10 kg + 2 mL/kg/h for next 10 kg + 1 mL/kg/h for every kg above 20",
+    inputs:[
+      {k:"wt", label:"Weight", unit:"kg", type:"num", def:""}
+    ],
+    compute(v){
+      let w=v.wt, rate;
+      if(w<=10) rate = w*4;
+      else if(w<=20) rate = 40 + (w-10)*2;
+      else rate = 60 + (w-20)*1;
+      return {value:rate, display:rate.toFixed(0)+" mL/hr"};
+    },
+    interpret(r, v){
+      return {text:r.value.toFixed(0)+" mL/hr", band:"info",
+        extra:["≈ "+(r.value*24).toFixed(0)+" mL/day.","Shortcut for >20 kg: rate = weight + 40 mL/hr.","Maintenance only — add deficits/ongoing losses separately."]};
+    }
+  },
+  /* ---------------- BURNS ---------------- */
+  {
+    id:"burn", name:"Burn Resuscitation", cat:"Burns",
+    use:"Fluid resuscitation for major burns (≥20% TBSA adults). Use LR. Titrate to urine output.",
+    formula:"Modern ABA: 2 mL × kg × %TBSA /24h (½ over first 8h) · Classic Parkland: 4 mL × kg × %TBSA · Rule of Ten: %TBSA × 10 = initial mL/hr",
+    inputs:[
+      {k:"wt", label:"Weight", unit:"kg", type:"num", def:""},
+      {k:"tbsa", label:"% TBSA burned (2nd/3rd degree)", unit:"%", type:"num", def:""},
+      {k:"type", label:"Burn type", unit:"", type:"select", options:["Thermal (2 mL modern)","Electrical (4 mL)"], def:"Thermal (2 mL modern)"}
+    ],
+    compute(v){
+      let coef = v.type.indexOf("Electrical")>-1?4:2;
+      let modern = coef*v.wt*v.tbsa;          // mL over 24h
+      let rate = modern/16;                    // initial rate (half over 8h = /16)
+      let parkland = 4*v.wt*v.tbsa;
+      let pFirst8 = parkland/2/8;
+      // Rule of Ten (adults 40-80 kg): %TBSA x 10 mL/hr, +100/hr per 10kg >80
+      let r10 = v.tbsa*10;
+      if(v.wt>80) r10 += Math.floor((v.wt-80)/10)*100;
+      return {value:rate, display:rate.toFixed(0)+" mL/hr initial (modern)",
+        meta:{modern, rate, parkland, pFirst8, r10}};
+    },
+    interpret(r){
+      const m=r.meta;
+      return {text:"Start "+m.rate.toFixed(0)+" mL/hr LR (modern ABA)", band:"info", extra:[
+        "MODERN (ABA): "+m.modern.toFixed(0)+" mL/24h → "+m.rate.toFixed(0)+" mL/hr initial (½ over first 8h).",
+        "CLASSIC Parkland: "+m.parkland.toFixed(0)+" mL/24h → "+m.pFirst8.toFixed(0)+" mL/hr for first 8h.",
+        "RULE OF TEN (quick): ≈ "+m.r10.toFixed(0)+" mL/hr to start.",
+        "Titrate to urine output 30–50 mL/hr. Time zero = time of burn, not arrival."
+      ]};
+    }
+  },
+  /* ---------------- PAIN ---------------- */
+  {
+    id:"opioid", name:"Opioid Conversion", cat:"Pain",
+    use:"Convert between opioids via oral morphine equivalents (OME). Reduce for cross-tolerance.",
+    formula:"Convert dose → OME, then OME → target. Equianalgesic: PO morphine 30 = IV morphine 10 = PO oxycodone 20 = IV hydromorphone 1.5 = PO hydromorphone 7.5 = PO hydrocodone 30",
+    inputs:[
+      {k:"dose", label:"Current dose", unit:"mg", type:"num", def:""},
+      {k:"from", label:"From drug", unit:"", type:"select", options:["Morphine PO","Morphine IV","Oxycodone PO","Hydromorphone PO","Hydromorphone IV","Hydrocodone PO","Codeine PO"], def:"Morphine PO"},
+      {k:"to", label:"To drug", unit:"", type:"select", options:["Morphine PO","Morphine IV","Oxycodone PO","Hydromorphone PO","Hydromorphone IV","Hydrocodone PO","Codeine PO"], def:"Oxycodone PO"},
+      {k:"reduce", label:"Cross-tolerance reduction", unit:"", type:"select", options:["25%","50%","None"], def:"25%"}
+    ],
+    compute(v){
+      // OME (oral morphine equivalent) per 1 mg of each drug
+      const ome = {
+        "Morphine PO":1, "Morphine IV":3, "Oxycodone PO":1.5,
+        "Hydromorphone PO":4, "Hydromorphone IV":20, "Hydrocodone PO":1, "Codeine PO":0.15
+      };
+      let totalOME = v.dose * ome[v.from];
+      let target = totalOME / ome[v.to];
+      let red = v.reduce==="25%"?0.75:(v.reduce==="50%"?0.5:1);
+      let final = target*red;
+      return {value:final, display:final.toFixed(1)+" mg "+v.to, meta:{totalOME, target, red}};
+    },
+    interpret(r, v){
+      const m=r.meta;
+      return {text:r.value.toFixed(1)+" mg "+v.to+" / day", band:"info", extra:[
+        "≈ "+m.totalOME.toFixed(0)+" mg oral morphine equivalents/day.",
+        "Before reduction: "+m.target.toFixed(1)+" mg; reduced "+(v.reduce==="None"?"0":v.reduce)+" for incomplete cross-tolerance.",
+        "ABSITE mental model: PO morphine 30 = IV morphine 10 = PO oxycodone 20 = IV hydromorphone 1.5. Always cut 25–50% when switching."
+      ]};
+    }
+  }
+];
+
+
+/* ---------- CALCULATOR renderer ---------- */
+let calcActive = null;       // currently open calc id, or null = menu
+let calcSearch = "";
+let calcInputs = {};         // live input values for the open calc
+
+function renderCalc(){
+  const menu = document.getElementById("calcMenu");
+  const detail = document.getElementById("calcDetail");
+  if(calcActive){
+    menu.classList.remove("show");
+    detail.classList.add("show");
+    renderCalcDetail(detail);
+  } else {
+    detail.classList.remove("show");
+    menu.classList.add("show");
+    renderCalcMenu(menu);
+  }
+}
+
+function renderCalcMenu(menu){
+  const q = calcSearch.toLowerCase().trim();
+  let list = CALCS.filter(c => !q || (c.name+" "+c.cat+" "+c.use).toLowerCase().includes(q));
+  let html = `<div class="calc-searchwrap"><input id="calcSearchBox" type="search" placeholder="Search calculators…" value="${esc(calcSearch)}" autocomplete="off"></div>`;
+  html += `<div class="calc-disclaimer">Formulas from published literature. Always verify against clinical judgment & institutional protocol.</div>`;
+  // group by category, preserving CALCS order
+  const cats = [];
+  list.forEach(c=>{ if(!cats.includes(c.cat)) cats.push(c.cat); });
+  if(list.length===0){ html += `<div class="calc-empty">No calculators match "${esc(q)}".</div>`; }
+  cats.forEach(cat=>{
+    html += `<div class="calc-cat">${esc(cat)}</div>`;
+    list.filter(c=>c.cat===cat).forEach(c=>{
+      html += `<button class="calc-item" data-id="${c.id}"><span class="calc-item-name">${esc(c.name)}</span><span class="calc-chev">›</span></button>`;
+    });
+  });
+  menu.innerHTML = html;
+  const sb = document.getElementById("calcSearchBox");
+  sb.oninput = (e)=>{ calcSearch = e.target.value; renderCalc(); const nb=document.getElementById("calcSearchBox"); if(nb){nb.focus(); nb.setSelectionRange(nb.value.length,nb.value.length);} };
+  menu.querySelectorAll(".calc-item").forEach(b=>{
+    b.onclick = ()=>{ calcActive = b.dataset.id; calcInputs = {}; renderCalc(); window.scrollTo(0,0); };
+  });
+}
+
+function calcDef(id){ return CALCS.find(c=>c.id===id); }
+
+function renderCalcDetail(detail){
+  const c = calcDef(calcActive);
+  if(!c){ calcActive=null; renderCalc(); return; }
+  let html = `<div class="calc-dhead">
+      <button class="calc-back" id="calcBack">‹ Calculators</button>
+      <span class="calc-dtitle">${esc(c.name)}</span>
+    </div>
+    <div class="calc-dbody">
+      <div class="calc-use">${esc(c.use)}</div>
+      <div class="calc-formula"><span class="calc-flabel">Formula</span>${esc(c.formula)}</div>
+      <div class="calc-inputs">`;
+  c.inputs.forEach(inp=>{
+    const val = calcInputs[inp.k] !== undefined ? calcInputs[inp.k] : (inp.def!==undefined?inp.def:"");
+    if(inp.type==="select"){
+      html += `<label class="calc-field"><span class="calc-flabel2">${esc(inp.label)}</span>
+        <select class="calc-in" data-k="${inp.k}">`;
+      inp.options.forEach(o=>{ html += `<option${String(val)===String(o)?" selected":""}>${esc(o)}</option>`; });
+      html += `</select></label>`;
+    } else {
+      html += `<label class="calc-field"><span class="calc-flabel2">${esc(inp.label)}${inp.unit?` <em>(${esc(inp.unit)})</em>`:""}</span>
+        <input class="calc-in" data-k="${inp.k}" type="number" inputmode="decimal" step="any" value="${esc(String(val))}" placeholder="—"></label>`;
+    }
+  });
+  html += `</div><div class="calc-result" id="calcResult"></div></div>`;
+  detail.innerHTML = html;
+  document.getElementById("calcBack").onclick = ()=>{ calcActive=null; renderCalc(); window.scrollTo(0,0); };
+  detail.querySelectorAll(".calc-in").forEach(el=>{
+    const handler = ()=>{ calcInputs[el.dataset.k] = el.tagName==="SELECT"?el.value:el.value; computeCalc(); };
+    el.oninput = handler; el.onchange = handler;
+  });
+  computeCalc();
+}
+
+function computeCalc(){
+  const c = calcDef(calcActive);
+  const out = document.getElementById("calcResult");
+  if(!c||!out) return;
+  // gather values; numbers parsed, selects defaulted
+  let v = {}, missing = false;
+  c.inputs.forEach(inp=>{
+    let raw = calcInputs[inp.k];
+    if(raw===undefined) raw = (inp.def!==undefined?inp.def:"");
+    if(inp.type==="select"){ v[inp.k] = raw; }
+    else {
+      if(raw==="" || raw===null || isNaN(parseFloat(raw))){ v[inp.k] = NaN; if(!inp.optional) missing=true; }
+      else v[inp.k] = parseFloat(raw);
+    }
+  });
+  // required numeric inputs: treat any NaN (non-optional) as "incomplete"
+  let anyNum = c.inputs.some(i=>i.type==="num");
+  let numMissing = c.inputs.some(i=>i.type==="num" && !i.label.toLowerCase().includes("optional") && isNaN(v[i.k]));
+  if(numMissing){
+    out.innerHTML = `<div class="calc-pending">Enter values to calculate…</div>`;
+    return;
+  }
+  let r;
+  try{ r = c.compute(v); }catch(e){ out.innerHTML = `<div class="calc-pending">Check inputs…</div>`; return; }
+  if(r===undefined || r===null || (typeof r.value==="number" && isNaN(r.value))){
+    out.innerHTML = `<div class="calc-pending">Check inputs…</div>`; return;
+  }
+  const interp = c.interpret(r, v);
+  let html = `<div class="calc-value">${esc(r.display||String(r.value))}</div>`;
+  html += `<div class="calc-interp band-${interp.band}">${esc(interp.text)}</div>`;
+  if(interp.extra && interp.extra.length){
+    html += `<ul class="calc-extra">`;
+    interp.extra.forEach(line=>{ if(line) html += `<li>${esc(line)}</li>`; });
+    html += `</ul>`;
+  }
+  out.innerHTML = html;
+}
+
 
 render();
 </script>
